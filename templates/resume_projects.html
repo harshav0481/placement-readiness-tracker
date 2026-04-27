@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Resume & Projects - Placement Readiness Tracker{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <h2>Resume & Projects</h2>
+    <form method="POST">
+        <div class="form-group checkbox-group">
+            <label for="resume_completed">
+                <input
+                    type="checkbox"
+                    id="resume_completed"
+                    name="resume_completed"
+                    {% if resume_proj and resume_proj.resume_completed %}checked{% endif %}
+                >
+                Resume Completed
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label for="project_count">Project Count</label>
+            <input
+                type="number"
+                id="project_count"
+                name="project_count"
+                min="0"
+                required
+                value="{{ resume_proj.project_count if resume_proj else '' }}"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="github_link">GitHub Link</label>
+            <input
+                type="url"
+                id="github_link"
+                name="github_link"
+                placeholder="https://github.com/your-profile"
+                value="{{ resume_proj.github_link if resume_proj else '' }}"
+            >
+        </div>
+
+        <button type="submit" class="btn-primary">Save Resume & Projects</button>
+    </form>
+</section>
+{% endblock %}
+
+

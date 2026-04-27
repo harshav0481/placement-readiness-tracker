@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Skills - Placement Readiness Tracker{% endblock %}
+{% block page_title %}Skills{% endblock %}
+
+{% block content %}
+<section class="card skills-card">
+    <div class="card-header">
+        <h3>Skill Profile</h3>
+        <p class="card-subtitle">Adjust your aptitude and core subject readiness.</p>
+    </div>
+    <form method="POST" class="skills-form">
+        <div class="skills-sliders">
+            <div class="slider-group">
+                <div class="slider-label-row">
+                    <label for="aptitude_score">Aptitude</label>
+                    <span class="slider-value" id="aptitude-value">
+                        {{ skill.aptitude_score if skill else 0 }}%
+                    </span>
+                </div>
+                <input
+                    type="range"
+                    id="aptitude_score"
+                    name="aptitude_score"
+                    min="0"
+                    max="100"
+                    value="{{ skill.aptitude_score if skill else 0 }}"
+                    oninput="document.getElementById('aptitude-value').innerText = this.value + '%';"
+                >
+            </div>
+
+            <div class="slider-group">
+                <div class="slider-label-row">
+                    <label for="core_subjects_score">Core Subjects</label>
+                    <span class="slider-value" id="core-value">
+                        {{ skill.core_subjects_score if skill else 0 }}%
+                    </span>
+                </div>
+                <input
+                    type="range"
+                    id="core_subjects_score"
+                    name="core_subjects_score"
+                    min="0"
+                    max="100"
+                    value="{{ skill.core_subjects_score if skill else 0 }}"
+                    oninput="document.getElementById('core-value').innerText = this.value + '%';"
+                >
+            </div>
+        </div>
+
+        <button type="submit" class="floating-save-btn">
+            Save changes
+        </button>
+    </form>
+</section>
+{% endblock %}
+
+

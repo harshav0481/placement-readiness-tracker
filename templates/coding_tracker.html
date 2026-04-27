@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Coding Tracker - Placement Readiness Tracker{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <h2>Coding Practice</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label for="problems_solved">Problems Solved</label>
+            <input
+                type="number"
+                id="problems_solved"
+                name="problems_solved"
+                min="0"
+                required
+                value="{{ coding.problems_solved if coding else '' }}"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="platform_name">Platform</label>
+            <select id="platform_name" name="platform_name" required>
+                <option value="">Select a platform</option>
+                <option value="LeetCode" {% if coding and coding.platform_name == 'LeetCode' %}selected{% endif %}>LeetCode</option>
+                <option value="HackerRank" {% if coding and coding.platform_name == 'HackerRank' %}selected{% endif %}>HackerRank</option>
+                <option value="CodeChef" {% if coding and coding.platform_name == 'CodeChef' %}selected{% endif %}>CodeChef</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Save Coding Practice</button>
+    </form>
+</section>
+{% endblock %}
+
+

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin — Placement Readiness Platform{% endblock %}
+{% block page_title %}Admin Panel{% endblock %}
+
+{% block content %}
+<section class="admin-panel card">
+    <div class="card-header">
+        <h3>Students Overview</h3>
+        <p class="card-subtitle">Readiness %, DSA Score, ATS Score, Soft Skill Score.</p>
+    </div>
+    {% if students %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Readiness %</th>
+                    <th>DSA Score</th>
+                    <th>ATS Score</th>
+                    <th>Soft Skill Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in students %}
+                <tr>
+                    <td>{{ row.student.name }}</td>
+                    <td>{{ row.student.email }}</td>
+                    <td>{{ row.readiness }}</td>
+                    <td>{{ row.dsa_score }}</td>
+                    <td>{{ row.ats_score if row.ats_score is not none else '—' }}</td>
+                    <td>{{ row.soft_skill_score }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-state">No students found.</p>
+    {% endif %}
+</section>
+{% endblock %}

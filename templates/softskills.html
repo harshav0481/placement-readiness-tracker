@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Soft Skills Practice — Placement Readiness Platform{% endblock %}
+{% block page_title %}Soft Skills Practice{% endblock %}
+
+{% block content %}
+<section class="card softskills-config-card">
+    <div class="card-header">
+        <h3>Start Practice</h3>
+        <p class="card-subtitle">Select company, category, and difficulty. Then click Start Practice.</p>
+    </div>
+    <form method="POST" class="softskills-form">
+        <div class="form-group">
+            <label for="company">Company</label>
+            <select id="company" name="company" required>
+                <option value="">Select</option>
+                <option value="Infosys">Infosys</option>
+                <option value="TCS">TCS</option>
+                <option value="Wipro">Wipro</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="">Select</option>
+                <option value="Arithmetic">Arithmetic</option>
+                <option value="Grammar">Grammar</option>
+                <option value="Reasoning">Logical Reasoning</option>
+                <option value="Puzzles">Puzzles</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty" name="difficulty" required>
+                <option value="">Select</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Start Practice</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

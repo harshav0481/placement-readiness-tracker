@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Update Skills - Placement Readiness Tracker{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <h2>Update Your Skills</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label for="aptitude_percent">Aptitude %</label>
+            <input
+                type="number"
+                id="aptitude_percent"
+                name="aptitude_percent"
+                min="0"
+                max="100"
+                required
+                value="{{ skills.aptitude_percent if skills else '' }}"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="dsa_percent">DSA %</label>
+            <input
+                type="number"
+                id="dsa_percent"
+                name="dsa_percent"
+                min="0"
+                max="100"
+                required
+                value="{{ skills.dsa_percent if skills else '' }}"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="programming_percent">Programming %</label>
+            <input
+                type="number"
+                id="programming_percent"
+                name="programming_percent"
+                min="0"
+                max="100"
+                required
+                value="{{ skills.programming_percent if skills else '' }}"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="core_subjects_percent">Core Subjects %</label>
+            <input
+                type="number"
+                id="core_subjects_percent"
+                name="core_subjects_percent"
+                min="0"
+                max="100"
+                required
+                value="{{ skills.core_subjects_percent if skills else '' }}"
+            >
+        </div>
+
+        <button type="submit" class="btn-primary">Save Skills</button>
+    </form>
+</section>
+{% endblock %}
+
+

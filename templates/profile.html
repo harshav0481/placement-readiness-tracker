@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Profile — Placement Readiness Platform{% endblock %}
+{% block page_title %}Profile{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h3>Profile & Scores</h3>
+        <p class="card-subtitle">Name, links, aptitude (0–100), and total coding problems for readiness.</p>
+    </div>
+    <form method="POST" class="form-grid">
+        <div class="form-group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" value="{{ student.name }}" required>
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" value="{{ student.email }}" disabled>
+        </div>
+        <div class="form-group">
+            <label>Roll number</label>
+            <input type="text" value="{{ student.roll_number }}" disabled>
+        </div>
+        <div class="form-group">
+            <label for="github">GitHub</label>
+            <input type="url" id="github" name="github" value="{{ student.github or '' }}" placeholder="https://github.com/username">
+        </div>
+        <div class="form-group">
+            <label for="linkedin">LinkedIn</label>
+            <input type="url" id="linkedin" name="linkedin" value="{{ student.linkedin or '' }}" placeholder="https://linkedin.com/in/username">
+        </div>
+        <div class="form-group">
+            <label for="aptitude_score">Aptitude score (0–100)</label>
+            <input type="number" id="aptitude_score" name="aptitude_score" min="0" max="100" value="{{ skill.aptitude_score if skill else 0 }}" placeholder="0">
+        </div>
+        <div class="form-group">
+            <label for="total_problems">Total coding problems solved</label>
+            <input type="number" id="total_problems" name="total_problems" min="0" value="{{ coding.total_problems if coding else 0 }}" placeholder="0">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Save Profile</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

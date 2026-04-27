@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Mock Interviews - Placement Readiness Tracker{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <h2>Mock Interview Tracker</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label for="interview_count">Interview Count</label>
+            <input
+                type="number"
+                id="interview_count"
+                name="interview_count"
+                min="0"
+                required
+                value="{{ mock.interview_count if mock else '' }}"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="feedback_notes">Feedback Notes</label>
+            <textarea
+                id="feedback_notes"
+                name="feedback_notes"
+                rows="4"
+                placeholder="Write key feedback and improvement points here..."
+            >{{ mock.feedback_notes if mock else '' }}</textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Save Mock Interview Data</button>
+    </form>
+</section>
+{% endblock %}
+
+

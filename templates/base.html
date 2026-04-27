@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Placement Readiness Platform{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="layout">
+        {% if current_user.is_authenticated %}
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-dot"></span>
+                <span class="logo-text">Readiness</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('dsa') }}" class="nav-link">DSA Practice</a>
+                <a href="{{ url_for('softskills') }}" class="nav-link">Soft Skills</a>
+                <a href="{{ url_for('resume') }}" class="nav-link">Resume ATS</a>
+                <a href="{{ url_for('projects') }}" class="nav-link">Projects</a>
+                <a href="{{ url_for('mock') }}" class="nav-link">Mock Interviews</a>
+                <a href="{{ url_for('profile') }}" class="nav-link">Profile</a>
+                {% if current_user.is_admin %}
+                <a href="{{ url_for('admin') }}" class="nav-link">Admin</a>
+                {% endif %}
+            </nav>
+        </aside>
+        {% endif %}
+
+        <div class="main-column">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h1 class="topbar-title">{% block page_title %}Placement Readiness Platform{% endblock %}</h1>
+                </div>
+                <div class="topbar-right">
+                    {% if current_user.is_authenticated %}
+                    <div class="profile-dropdown">
+                        <div class="profile-pill">
+                            <div class="avatar-circle">{{ current_user.name[:1] if current_user.name else "S" }}</div>
+                            <div class="profile-meta">
+                                <span class="profile-name">{{ current_user.name }}</span>
+                                <span class="profile-role">Student</span>
+                            </div>
+                        </div>
+                        <div class="profile-menu">
+                            <a href="{{ url_for('profile') }}">Profile</a>
+                            <a href="{{ url_for('logout') }}">Logout</a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="btn-secondary">Login</a>
+                    <a href="{{ url_for('register') }}" class="btn-primary">Sign up</a>
+                    {% endif %}
+                </div>
+            </header>
+
+            <main class="content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endwith %}
+                {% block content %}{% endblock %}
+            </main>
+
+            <footer class="footer">
+                <p>&copy; 2026 Placement Readiness Platform</p>
+            </footer>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

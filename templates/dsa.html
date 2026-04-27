@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}DSA Practice — Placement Readiness Platform{% endblock %}
+{% block page_title %}DSA Practice{% endblock %}
+
+{% block content %}
+<section class="card filters-card">
+    <div class="card-header">
+        <h3>Filters</h3>
+        <p class="card-subtitle">Filter by company and difficulty. Your DSA score: <strong>{{ dsa_score }}</strong> / 100</p>
+    </div>
+    <form method="GET" class="filters-form">
+        <div class="form-group">
+            <label for="company">Company</label>
+            <select id="company" name="company">
+                <option value="">All</option>
+                {% for c in companies %}
+                <option value="{{ c }}" {% if c == selected_company %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty" name="difficulty">
+                <option value="">All</option>
+                <option value="Easy" {% if selected_difficulty == 'Easy' %}selected{% endif %}>Easy</option>
+                <option value="Medium" {% if selected_difficulty == 'Medium' %}selected{% endif %}>Medium</option>
+                <option value="Hard" {% if selected_difficulty == 'Hard' %}selected{% endif %}>Hard</option>
+            </select>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Apply</button>
+        </div>
+    </form>
+</section>
+
+<section class="card dsa-questions-card">
+    <div class="card-header">
+        <h3>Questions</h3>
+        <p class="card-subtitle">Solve the questions below and mark them as completed.</p>
+    </div>
+    <div class="dsa-cards-grid">
+        {% for q in questions %}
+        <article class="dsa-card-item {% if q.id in solved_ids %}solved{% endif %}">
+            <div class="dsa-card-header">
+                <h4>{{ q.title }}</h4>
+                <span class="badge badge-{{ q.difficulty|lower }}">{{ q.difficulty }}</span>
+            </div>
+            <p class="dsa-card-company">{{ q.company }}</p>
+            {% if q.topic %}<p class="dsa-card-topic">{{ q.topic }}</p>{% endif %}
+            {% if q.description %}<p class="dsa-card-description" style="margin-bottom: 1rem; color: #555; line-height: 1.4;">{{ q.description }}</p>{% endif %}
+            <div class="dsa-card-actions">
+                {% if q.id in solved_ids %}
+                <span class="solved-badge">✓ Solved</span>
+                {% else %}
+                <form method="POST" class="inline-form">
+                    <input type="hidden" name="question_id" value="{{ q.id }}">
+                    <button type="submit" class="btn-primary">Mark as Completed</button>
+                </form>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% if not questions %}
+    <p class="empty-state">No questions match the filters.</p>
+    {% endif %}
+</section>
+
+<section class="card dsa-stats-card">
+    <div class="card-header">
+        <h3>Your progress</h3>
+    </div>
+    <div class="dsa-stats">
+        <div class="stat-pill"><span>Easy</span><strong>{{ breakdown.easy }}</strong></div>
+        <div class="stat-pill"><span>Medium</span><strong>{{ breakdown.medium }}</strong></div>
+        <div class="stat-pill"><span>Hard</span><strong>{{ breakdown.hard }}</strong></div>
+    </div>
+</section>
+{% endblock %}

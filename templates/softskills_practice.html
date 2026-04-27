@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Practice — Soft Skills{% endblock %}
+{% block page_title %}Soft Skills Practice{% endblock %}
+
+{% block content %}
+<section class="card softskills-practice-card">
+    <div class="softskills-progress-bar">
+        <div class="progress-fill" style="width: {{ (index / total * 100) if total else 0 }}%;"></div>
+        <span class="progress-text">Question {{ index + 1 }} of {{ total }}</span>
+    </div>
+    <div class="card-header">
+        <span class="badge badge-{{ question.difficulty|lower }}">{{ question.difficulty }}</span>
+        <span class="softskills-meta">{{ question.company }} — {{ question.category }}</span>
+    </div>
+    <p class="question-text">{{ question.question_text }}</p>
+    <form method="POST" class="softskills-mcq-form">
+        <input type="hidden" name="question_id" value="{{ question.id }}">
+        <input type="hidden" name="index" value="{{ index }}">
+        <div class="mcq-options">
+            <label class="mcq-option">
+                <input type="radio" name="answer" value="A" required>
+                <span class="option-label">A.</span> {{ question.option_a }}
+            </label>
+            <label class="mcq-option">
+                <input type="radio" name="answer" value="B">
+                <span class="option-label">B.</span> {{ question.option_b }}
+            </label>
+            <label class="mcq-option">
+                <input type="radio" name="answer" value="C">
+                <span class="option-label">C.</span> {{ question.option_c }}
+            </label>
+            <label class="mcq-option">
+                <input type="radio" name="answer" value="D">
+                <span class="option-label">D.</span> {{ question.option_d }}
+            </label>
+        </div>
+        <div class="form-actions softskills-actions">
+            <button type="submit" class="btn-primary btn-submit-mcq">Submit</button>
+        </div>
+    </form>
+    {% if index + 1 < total %}
+    <p class="helper-text">After submitting, you will see Correct/Wrong and can go to the next question.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Coding Tracker - Placement Readiness Tracker{% endblock %}
+{% block page_title %}Coding Tracker{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h3>Coding Profiles</h3>
+        <p class="card-subtitle">
+            Link your usernames and keep track of your overall practice count.
+        </p>
+    </div>
+    <form method="POST" class="form-grid">
+        <div class="form-group">
+            <label for="leetcode_username">LeetCode username</label>
+            <input
+                type="text"
+                id="leetcode_username"
+                name="leetcode_username"
+                value="{{ coding.leetcode_username if coding else '' }}"
+                placeholder="e.g. john_doe"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="hackerrank_username">HackerRank username</label>
+            <input
+                type="text"
+                id="hackerrank_username"
+                name="hackerrank_username"
+                value="{{ coding.hackerrank_username if coding else '' }}"
+                placeholder="e.g. johndoe123"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="codechef_username">CodeChef username</label>
+            <input
+                type="text"
+                id="codechef_username"
+                name="codechef_username"
+                value="{{ coding.codechef_username if coding else '' }}"
+                placeholder="e.g. jd_cc"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="total_problems">Total problems solved (approx.)</label>
+            <input
+                type="number"
+                id="total_problems"
+                name="total_problems"
+                min="0"
+                value="{{ coding.total_problems if coding else 0 }}"
+                required
+            >
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Save Coding Data</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
+
+

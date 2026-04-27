@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Projects — Placement Readiness Platform{% endblock %}
+{% block page_title %}Projects{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h3>Add Project</h3>
+        <p class="card-subtitle">Title, description, tech stack, and GitHub link.</p>
+    </div>
+    <form method="POST" class="form-grid">
+        <div class="form-group">
+            <label for="title">Project title</label>
+            <input type="text" id="title" name="title" required placeholder="e.g. Placement Readiness Platform">
+        </div>
+        <div class="form-group">
+            <label for="tech_stack">Tech stack</label>
+            <input type="text" id="tech_stack" name="tech_stack" placeholder="e.g. Flask, SQLite, Chart.js">
+        </div>
+        <div class="form-group full-width">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" placeholder="Brief overview and what you learned."></textarea>
+        </div>
+        <div class="form-group full-width">
+            <label for="github_link">GitHub link</label>
+            <input type="url" id="github_link" name="github_link" placeholder="https://github.com/username/repo">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Add Project</button>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h3>Your Projects</h3>
+    </div>
+    {% if projects %}
+    <div class="project-list">
+        {% for project in projects %}
+        <article class="project-item">
+            <div class="project-header">
+                <h4>{{ project.title }}</h4>
+                {% if project.github_link %}<a href="{{ project.github_link }}" target="_blank" class="project-link">GitHub</a>{% endif %}
+            </div>
+            {% if project.tech_stack %}<p class="project-tech">{{ project.tech_stack }}</p>{% endif %}
+            {% if project.description %}<p class="project-desc">{{ project.description }}</p>{% endif %}
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">No projects yet. Use the form above to add one.</p>
+    {% endif %}
+</section>
+{% endblock %}
